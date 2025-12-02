@@ -211,7 +211,7 @@ class SurveyRunner:
 def main():
     """Main entry point with example survey data"""
 
-    # LOT 715s-C-1 data (from original survey documents)
+    # LOT sample data (from original survey documents)
     bearings = [
         "S 45°05' E",   # Line 1-2
         "S 38°41' W",   # Line 2-3
@@ -229,14 +229,14 @@ def main():
     ]
 
     # Create and run survey
-    runner = SurveyRunner(bearings, distances, lot_name="LOT_715s-C-1")
+    runner = SurveyRunner(bearings, distances, lot_name="LOT_sample")
     runner.run_all_methods()
 
     # Print summary
     runner.print_summary()
 
     # Export results
-    runner.export_results_json("LOT_715s-C-1_results.json")
+    runner.export_results_json("LOT_sample_results.json")
 
     # Create visualizations
     runner.create_visualizations()
