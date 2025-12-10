@@ -1,0 +1,738 @@
+/* =====================================================
+   FAMILY TRIVIA GAME - HAYAH-AI THEME
+   Design System v3.0 - Hierarchical Edition
+   ===================================================== */
+
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Hayah-AI Color Palette */
+
+    /* Dark Teals & Greens */
+    --dark-forest: #0F3836;
+    --deep-teal: #0a3d3a;
+    --forest-green: #1a4d47;
+    --medium-teal: #1C5753;
+
+    /* Medium Teals & Aqua */
+    --ocean-teal: #1E6E66;
+    --aqua-green: #25A497;
+    --mint-light: #A1E4DB;
+    --pearl: #e8f4f1;
+
+    /* Orange & Coral Spectrum */
+    --vibrant-coral: #ff6b47;
+    --warm-coral: #ff8f73;
+    --soft-peach: #ffb5a0;
+
+    /* Light & Neutral */
+    --sage: #7a9b96;
+    --fresh-mint: #F3FFF9;
+    --cream: #faf7f5;
+    --white: #FFFFFF;
+
+    /* Category Colors - Updated */
+    --food-color: #ff6b47;
+    --places-color: #25A497;
+    --animals-color: #1E6E66;
+
+    /* Functional Colors */
+    --success: #25A497;
+    --error: #ff6b47;
+    --warning: #ff8f73;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(15, 56, 54, 0.08);
+    --shadow-md: 0 4px 16px rgba(15, 56, 54, 0.12);
+    --shadow-lg: 0 8px 32px rgba(15, 56, 54, 0.16);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--pearl) 0%, var(--fresh-mint) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--deep-teal);
+    line-height: 1.6;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Container */
+.container {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading Screen */
+.loading-content {
+    text-align: center;
+    color: var(--white);
+}
+
+.loading-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 8px rgba(15, 56, 54, 0.3);
+    color: var(--dark-forest);
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid var(--mint-light);
+    border-top-color: var(--aqua-green);
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Typography */
+.game-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--dark-forest);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--sage);
+    margin-bottom: 40px;
+    font-weight: 500;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--deep-teal);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.back-btn {
+    background: var(--pearl);
+    color: var(--deep-teal);
+    border: 2px solid var(--mint-light);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--deep-teal);
+    color: var(--white);
+    border-color: var(--deep-teal);
+    transform: translateX(-5px);
+}
+
+.mode-indicator {
+    background: var(--ocean-teal);
+    color: var(--white);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Mode Selection */
+.mode-selection {
+    text-align: center;
+}
+
+.mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.mode-btn {
+    background: linear-gradient(135deg, var(--ocean-teal) 0%, var(--aqua-green) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 40px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.mode-btn:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--dark-forest) 0%, var(--ocean-teal) 100%);
+}
+
+.mode-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+.mode-btn h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.mode-btn p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+/* Category Grid */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.category-btn {
+    background: var(--white);
+    border: 3px solid var(--pearl);
+    border-radius: 12px;
+    padding: 32px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.category-btn:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.category-btn[data-category="food"]:hover {
+    border-color: var(--vibrant-coral);
+    background: linear-gradient(135deg, #fff5f2 0%, #ffe8e0 100%);
+}
+
+.category-btn[data-category="places"]:hover {
+    border-color: var(--aqua-green);
+    background: linear-gradient(135deg, #f0fdf9 0%, #dcfaf3 100%);
+}
+
+.category-btn[data-category="animals"]:hover {
+    border-color: var(--ocean-teal);
+    background: linear-gradient(135deg, #f0f9f8 0%, #dcf0ed 100%);
+}
+
+.category-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+.category-btn h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--dark-forest);
+}
+
+.question-count {
+    font-size: 0.9rem;
+    color: var(--sage);
+    font-weight: 500;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.category-badge.food {
+    background: var(--vibrant-coral);
+}
+
+.category-badge.places {
+    background: var(--aqua-green);
+}
+
+.category-badge.animals {
+    background: var(--ocean-teal);
+}
+
+/* Manual Question Selector (in Category Screen) */
+.manual-question-selector {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 2px solid var(--pearl);
+}
+
+.manual-question-selector.hidden {
+    display: none;
+}
+
+/* Manual Selection */
+.manual-selection {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.select-group {
+    margin-bottom: 24px;
+}
+
+.select-group label {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--deep-teal);
+}
+
+.select-input {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    border: 2px solid var(--mint-light);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--deep-teal);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.select-input:focus {
+    outline: none;
+    border-color: var(--aqua-green);
+    box-shadow: 0 0 0 3px rgba(37, 164, 151, 0.1);
+}
+
+.select-input:disabled {
+    background: var(--pearl);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Buttons */
+.primary-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--vibrant-coral);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    background: var(--warm-coral);
+}
+
+.primary-btn:disabled {
+    background: var(--sage);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Question Display */
+.question-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.question-header {
+    margin-bottom: 16px;
+}
+
+.question-header h3 {
+    font-size: 1.3rem;
+    color: var(--sage);
+    font-weight: 600;
+}
+
+.question-content {
+    background: var(--fresh-mint);
+    border: 2px solid var(--mint-light);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    min-height: 150px;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--dark-forest);
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.question-image-container {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.question-image {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    object-fit: contain;
+}
+
+.image-error {
+    color: var(--sage);
+    font-style: italic;
+    padding: 20px;
+}
+
+.contestant-instruction {
+    background: linear-gradient(135deg, #fff8f3 0%, #ffede0 100%);
+    border-left: 4px solid var(--warm-coral);
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.contestant-instruction p {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    color: var(--deep-teal);
+}
+
+.contestant-instruction p:last-child {
+    margin-bottom: 0;
+}
+
+/* Reveal Button */
+.reveal-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--ocean-teal) 0%, var(--aqua-green) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+}
+
+.reveal-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--dark-forest) 0%, var(--ocean-teal) 100%);
+}
+
+/* Answer Display */
+.answer-container {
+    margin-top: 32px;
+    animation: slideDown 0.5s ease;
+}
+
+.answer-container.hidden {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.answer-label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.answer-text {
+    background: linear-gradient(135deg, var(--mint-light) 0%, var(--pearl) 100%);
+    border: 3px solid var(--aqua-green);
+    border-radius: 12px;
+    padding: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-forest);
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+/* Host Controls */
+.host-controls {
+    background: var(--pearl);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.host-instruction {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--deep-teal);
+    font-weight: 600;
+}
+
+.judgment-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.judgment-btn {
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.correct-btn {
+    background: var(--aqua-green);
+    color: var(--white);
+}
+
+.correct-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    background: var(--ocean-teal);
+}
+
+.wrong-btn {
+    background: var(--vibrant-coral);
+    color: var(--white);
+}
+
+.wrong-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    background: var(--warm-coral);
+}
+
+/* Feedback Overlay */
+.feedback-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 56, 54, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.feedback-overlay.hidden {
+    display: none;
+}
+
+.feedback-content {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 500px;
+    animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: var(--shadow-lg);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.feedback-icon {
+    font-size: 6rem;
+    margin-bottom: 20px;
+}
+
+.feedback-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.feedback-content.correct .feedback-message {
+    color: var(--aqua-green);
+}
+
+.feedback-content.wrong .feedback-message {
+    color: var(--vibrant-coral);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px;
+    }
+
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .mode-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .judgment-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .question-text {
+        font-size: 1.3rem;
+    }
+
+    .answer-text {
+        font-size: 1.6rem;
+        padding: 24px;
+    }
+
+    .feedback-content {
+        padding: 40px 30px;
+    }
+
+    .feedback-icon {
+        font-size: 4rem;
+    }
+
+    .feedback-message {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .game-title {
+        font-size: 1.6rem;
+    }
+
+    .mode-btn {
+        padding: 32px 20px;
+    }
+
+    .mode-icon {
+        font-size: 3rem;
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+    }
+
+    .answer-text {
+        font-size: 1.4rem;
+    }
+}
