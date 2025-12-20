@@ -204,6 +204,38 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* Speech Toggle Button */
+.speech-toggle-btn {
+    background: var(--pearl);
+    color: var(--deep-teal);
+    border: 2px solid var(--mint-light);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+.speech-toggle-btn:hover {
+    background: var(--ocean-teal);
+    color: var(--white);
+    border-color: var(--ocean-teal);
+    transform: scale(1.1);
+}
+
+.speech-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+#speechIcon {
+    display: block;
+    line-height: 1;
+}
+
 /* Mode Selection */
 .mode-selection {
     text-align: center;

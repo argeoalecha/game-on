@@ -44,6 +44,8 @@ class UIManager {
             correctBtn: document.getElementById('correctBtn'),
             wrongBtn: document.getElementById('wrongBtn'),
             backToCategory: document.getElementById('backToCategory'),
+            speechToggleBtn: document.getElementById('speechToggleBtn'),
+            speechIcon: document.getElementById('speechIcon'),
 
             // Feedback overlay
             feedbackOverlay: document.getElementById('feedbackOverlay'),
@@ -333,6 +335,21 @@ class UIManager {
     setCategoryShowQuestionEnabled(enabled) {
         if (this.elements.categoryShowQuestionBtn) {
             this.elements.categoryShowQuestionBtn.disabled = !enabled;
+        }
+    }
+
+    /**
+     * Update speech toggle icon
+     * @param {boolean} isEnabled - Whether speech is enabled
+     */
+    updateSpeechIcon(isEnabled) {
+        if (this.elements.speechIcon) {
+            this.elements.speechIcon.textContent = isEnabled ? '🔊' : '🔇';
+        }
+        if (this.elements.speechToggleBtn) {
+            this.elements.speechToggleBtn.title = isEnabled
+                ? 'Disable text-to-speech'
+                : 'Enable text-to-speech';
         }
     }
 }

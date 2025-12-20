@@ -8,6 +8,7 @@ class TriviaGame {
         this.excelLoader = new ExcelLoader('data/questions.xlsx');
         this.questionManager = null;
         this.audioManager = new AudioManager();
+        this.speechManager = new SpeechManager();
         this.ui = new UIManager();
         this.isInitialized = false;
     }
@@ -33,8 +34,9 @@ class TriviaGame {
             // Initialize question manager
             this.questionManager = new QuestionManager(questions);
 
-            // Initialize audio
+            // Initialize audio and speech
             this.audioManager.init();
+            this.speechManager.init();
 
             // Update UI with question counts
             const stats = this.excelLoader.getStats();
@@ -103,6 +105,9 @@ class TriviaGame {
         this.ui.elements.revealBtn.addEventListener('click', () => this.revealAnswer());
         this.ui.elements.correctBtn.addEventListener('click', () => this.handleCorrect());
         this.ui.elements.wrongBtn.addEventListener('click', () => this.handleWrong());
+
+        // Speech toggle
+        this.ui.elements.speechToggleBtn.addEventListener('click', () => this.toggleSpeech());
     }
 
     /**
@@ -153,6 +158,11 @@ class TriviaGame {
 
         this.ui.displayQuestion(question);
         this.ui.showScreen('question');
+
+        // Speak the question after a short delay
+        setTimeout(() => {
+            this.speakCurrentQuestion();
+        }, 500);
     }
 
     /**
@@ -188,6 +198,11 @@ class TriviaGame {
 
         this.ui.displayQuestion(question);
         this.ui.showScreen('question');
+
+        // Speak the question after a short delay
+        setTimeout(() => {
+            this.speakCurrentQuestion();
+        }, 500);
     }
 
     /**
@@ -209,6 +224,11 @@ class TriviaGame {
 
         this.ui.displayQuestion(question);
         this.ui.showScreen('question');
+
+        // Speak the question after a short delay
+        setTimeout(() => {
+            this.speakCurrentQuestion();
+        }, 500);
     }
 
     /**
@@ -301,10 +321,44 @@ class TriviaGame {
      * Back from question screen
      */
     backFromQuestion() {
+        // Cancel any ongoing speech
+        this.speechManager.cancel();
+
         if (this.questionManager.mode === 'auto') {
             this.ui.showScreen('category');
         } else {
             this.ui.showScreen('manual');
+        }
+    }
+
+    /**
+     * Speak the current question
+     */
+    speakCurrentQuestion() {
+        const question = this.questionManager.getCurrentQuestion();
+
+        if (!question) {
+            console.error('No current question to speak');
+            return;
+        }
+
+        // Speak the question text
+        this.speechManager.speakQuestion(question.question).catch(error => {
+            console.error('Failed to speak question:', error);
+        });
+    }
+
+    /**
+     * Toggle speech on/off
+     */
+    toggleSpeech() {
+        const isEnabled = this.speechManager.toggle();
+        this.ui.updateSpeechIcon(isEnabled);
+
+        if (!isEnabled) {
+            console.log('Text-to-speech disabled');
+        } else {
+            console.log('Text-to-speech enabled');
         }
     }
 }
