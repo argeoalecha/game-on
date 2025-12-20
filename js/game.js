@@ -45,6 +45,9 @@ class TriviaGame {
             // Set up event listeners
             this.setupEventListeners();
 
+            // Initialize language icon
+            this.ui.updateLanguageIcon(this.speechManager.getCurrentLanguageMode());
+
             // Show mode selection screen
             setTimeout(() => {
                 this.ui.showScreen('mode');
@@ -108,6 +111,9 @@ class TriviaGame {
 
         // Speech toggle
         this.ui.elements.speechToggleBtn.addEventListener('click', () => this.toggleSpeech());
+
+        // Language toggle
+        this.ui.elements.langToggleBtn.addEventListener('click', () => this.cycleLanguage());
     }
 
     /**
@@ -360,6 +366,16 @@ class TriviaGame {
         } else {
             console.log('Text-to-speech enabled');
         }
+    }
+
+    /**
+     * Cycle through language modes
+     */
+    cycleLanguage() {
+        const newMode = this.speechManager.cycleLanguage();
+        this.ui.updateLanguageIcon(newMode);
+
+        console.log('Language mode switched to:', newMode);
     }
 }
 

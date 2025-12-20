@@ -46,6 +46,8 @@ class UIManager {
             backToCategory: document.getElementById('backToCategory'),
             speechToggleBtn: document.getElementById('speechToggleBtn'),
             speechIcon: document.getElementById('speechIcon'),
+            langToggleBtn: document.getElementById('langToggleBtn'),
+            langIcon: document.getElementById('langIcon'),
 
             // Feedback overlay
             feedbackOverlay: document.getElementById('feedbackOverlay'),
@@ -351,5 +353,40 @@ class UIManager {
                 ? 'Disable text-to-speech'
                 : 'Enable text-to-speech';
         }
+    }
+
+    /**
+     * Update language toggle icon and badge
+     * @param {string} languageMode - 'auto', 'english', or 'tagalog'
+     */
+    updateLanguageIcon(languageMode) {
+        if (!this.elements.langToggleBtn) return;
+
+        const icons = {
+            auto: '🌐',
+            english: '🇺🇸',
+            tagalog: '🇵🇭'
+        };
+
+        const labels = {
+            auto: 'AUTO',
+            english: 'EN',
+            tagalog: 'TL'
+        };
+
+        const titles = {
+            auto: 'Auto-detect language (Click to switch to English)',
+            english: 'English mode (Click to switch to Tagalog)',
+            tagalog: 'Tagalog mode (Click to switch to Auto)'
+        };
+
+        if (this.elements.langIcon) {
+            this.elements.langIcon.textContent = icons[languageMode] || icons.auto;
+        }
+
+        this.elements.langToggleBtn.setAttribute('data-lang', labels[languageMode] || labels.auto);
+        this.elements.langToggleBtn.title = titles[languageMode] || titles.auto;
+
+        console.log('Language icon updated to:', languageMode);
     }
 }

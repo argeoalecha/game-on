@@ -204,6 +204,14 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* Speech Controls Container */
+.speech-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-left: auto;
+}
+
 /* Speech Toggle Button */
 .speech-toggle-btn {
     background: var(--pearl);
@@ -217,7 +225,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-left: auto;
 }
 
 .speech-toggle-btn:hover {
@@ -234,6 +241,54 @@ body {
 #speechIcon {
     display: block;
     line-height: 1;
+}
+
+/* Language Toggle Button */
+.lang-toggle-btn {
+    background: var(--pearl);
+    color: var(--deep-teal);
+    border: 2px solid var(--mint-light);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.lang-toggle-btn:hover {
+    background: var(--aqua-green);
+    color: var(--white);
+    border-color: var(--aqua-green);
+    transform: scale(1.1);
+}
+
+.lang-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+#langIcon {
+    display: block;
+    line-height: 1;
+}
+
+/* Language indicator badge */
+.lang-toggle-btn::after {
+    content: attr(data-lang);
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    background: var(--vibrant-coral);
+    color: var(--white);
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 /* Mode Selection */
