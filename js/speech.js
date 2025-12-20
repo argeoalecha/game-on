@@ -12,7 +12,7 @@ class SpeechManager {
             english: null,
             tagalog: null
         };
-        this.rate = 0.85; // Slower for clarity (especially for Tagalog)
+        this.rate = 0.7; // Even slower for better clarity (especially for Tagalog)
         this.pitch = 1.0;
         this.volume = 1.0;
         this.isSpeaking = false;
