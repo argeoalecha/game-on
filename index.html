@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family Trivia Game</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- SheetJS for Excel reading -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen active">
+      <div class="loading-content">
+        <h1>🎮 Family Trivia Game</h1>
+        <div class="spinner"></div>
+        <p>Loading questions...</p>
+      </div>
+    </div>
+
+    <!-- Mode Selection Screen -->
+    <div id="modeScreen" class="screen">
+      <div class="container">
+        <h1 class="game-title">🎮 Family Trivia Game</h1>
+        <p class="subtitle">Test your knowledge!</p>
+
+        <div class="mode-selection">
+          <h2>Select Game Mode:</h2>
+          <div class="mode-buttons">
+            <button class="mode-btn" id="autoModeBtn">
+              <div class="mode-icon">🎲</div>
+              <h3>AUTO</h3>
+              <p>Random Questions</p>
+            </button>
+            <button class="mode-btn" id="manualModeBtn">
+              <div class="mode-icon">🎯</div>
+              <h3>MANUAL</h3>
+              <p>You Choose</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Selection Screen (Both Modes) -->
+    <div id="categoryScreen" class="screen">
+      <div class="container">
+        <div class="header">
+          <button class="back-btn" id="backToMode">← Back</button>
+          <h2 class="mode-indicator" id="categoryModeIndicator">AUTO MODE</h2>
+        </div>
+
+        <h2 class="section-title">Choose a Category:</h2>
+
+        <div class="category-grid">
+          <button class="category-btn" data-category="food">
+            <div class="category-icon">🍕</div>
+            <h3>FOOD</h3>
+            <p class="question-count" id="foodCount">0 questions</p>
+          </button>
+          <button class="category-btn" data-category="places">
+            <div class="category-icon">🌍</div>
+            <h3>PLACES</h3>
+            <p class="question-count" id="placesCount">0 questions</p>
+          </button>
+          <button class="category-btn" data-category="animals">
+            <div class="category-icon">🦁</div>
+            <h3>ANIMALS</h3>
+            <p class="question-count" id="animalsCount">0 questions</p>
+          </button>
+        </div>
+
+        <!-- Manual Mode Question Selection (Hidden in Auto Mode) -->
+        <div
+          id="manualQuestionSelector"
+          class="manual-question-selector hidden"
+        >
+          <h3 class="section-title">Select Question:</h3>
+          <div class="select-group">
+            <label for="categoryManualQuestion">Question:</label>
+            <select id="categoryManualQuestion" class="select-input">
+              <option value="">-- Select a Category First --</option>
+            </select>
+          </div>
+          <button id="categoryShowQuestionBtn" class="primary-btn" disabled>
+            Show Question
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manual Selection Screen -->
+    <div id="manualScreen" class="screen">
+      <div class="container">
+        <div class="header">
+          <button class="back-btn" id="backToModeManual">← Back</button>
+          <h2 class="mode-indicator">MANUAL MODE</h2>
+        </div>
+
+        <h2 class="section-title">Select Question:</h2>
+
+        <div class="manual-selection">
+          <div class="select-group">
+            <label for="manualCategory">Category:</label>
+            <select id="manualCategory" class="select-input">
+              <option value="">-- Select Category --</option>
+              <option value="food">🍕 Food</option>
+              <option value="places">🌍 Places</option>
+              <option value="animals">🦁 Animals</option>
+            </select>
+          </div>
+
+          <div class="select-group">
+            <label for="manualQuestion">Question:</label>
+            <select id="manualQuestion" class="select-input" disabled>
+              <option value="">-- Select Category First --</option>
+            </select>
+          </div>
+
+          <button id="showQuestionBtn" class="primary-btn" disabled>
+            Show Question
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Display Screen -->
+    <div id="questionScreen" class="screen">
+      <div class="container">
+        <div class="header">
+          <button class="back-btn" id="backToCategory">← Back</button>
+          <div class="category-badge" id="currentCategory"></div>
+        </div>
+
+        <div class="question-container">
+          <div class="question-header">
+            <h3>Question:</h3>
+          </div>
+
+          <div id="questionDisplay" class="question-content">
+            <!-- Question text and image will be inserted here -->
+          </div>
+
+          <div class="contestant-instruction">
+            <p>👤 <strong>Contestant:</strong> Answer out loud!</p>
+            <p>🎤 <strong>Host:</strong> When ready, reveal the answer below</p>
+          </div>
+
+          <button id="revealBtn" class="reveal-btn">📖 REVEAL ANSWER</button>
+
+          <!-- Answer Display (hidden initially) -->
+          <div id="answerDisplay" class="answer-container hidden">
+            <div class="answer-label">✨ Answer:</div>
+            <div class="answer-text" id="answerText"></div>
+
+            <div class="host-controls">
+              <p class="host-instruction">
+                🎤 <strong>Host:</strong> Was the answer correct?
+              </p>
+              <div class="judgment-buttons">
+                <button id="correctBtn" class="judgment-btn correct-btn">
+                  ✓ CORRECT
+                </button>
+                <button id="wrongBtn" class="judgment-btn wrong-btn">
+                  ✗ WRONG
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Overlay -->
+    <div id="feedbackOverlay" class="feedback-overlay hidden">
+      <div class="feedback-content">
+        <div class="feedback-icon" id="feedbackIcon"></div>
+        <div class="feedback-message" id="feedbackMessage"></div>
+      </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="correctSound" src="audio/correct.mp3" preload="auto"></audio>
+    <audio id="wrongSound" src="audio/wrong.mp3" preload="auto"></audio>
+
+    <!-- Scripts -->
+    <script src="js/excelLoader.js"></script>
+    <script src="js/questionManager.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
