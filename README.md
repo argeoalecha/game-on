@@ -46,10 +46,15 @@ trivia-game/
 
 2. **Start a local web server** (required due to CORS restrictions):
 
-   **Option 1: Python**
+   **Option 1: Python (Recommended)**
    ```bash
    cd trivia-game
    python3 -m http.server 8000
+   ```
+
+   Once started, you'll see the server running. The game will be accessible at:
+   ```
+   http://localhost:8000/
    ```
 
    **Option 2: Node.js**
@@ -64,8 +69,12 @@ trivia-game/
 
 3. **Open your browser** and navigate to:
    ```
-   http://localhost:8000
+   http://localhost:8000/
    ```
+
+4. **To stop the server** when you're done:
+   - Press `Ctrl+C` in the terminal, or
+   - Run: `pkill -f "python3 -m http.server"`
 
 ## Excel Question Format
 

@@ -49,34 +49,13 @@ class SpeechManager {
     loadVoices() {
         const voices = this.synth.getVoices();
 
-        // Find English voices (prefer US English)
-        this.voices.english = voices.find(voice => voice.lang === 'en-US') ||
-                             voices.find(voice => voice.lang.startsWith('en')) ||
-                             voices[0];
+        // Use system default voices - no specific voice selection
+        // The browser will use the default voice for each language
+        this.voices.english = null; // Will use system default
+        this.voices.tagalog = null; // Will use system default
 
-        // Find Filipino/Tagalog voices
-        // Look for: fil-PH, tl-PH, fil, or any Filipino voice
-        this.voices.tagalog = voices.find(voice => voice.lang === 'fil-PH') ||
-                             voices.find(voice => voice.lang === 'tl-PH') ||
-                             voices.find(voice => voice.lang.startsWith('fil')) ||
-                             voices.find(voice => voice.lang.startsWith('tl')) ||
-                             voices.find(voice => voice.name.toLowerCase().includes('filipino')) ||
-                             voices.find(voice => voice.name.toLowerCase().includes('tagalog')) ||
-                             this.voices.english; // Fallback to English
-
-        console.log('Speech voices loaded:');
-        console.log('  English:', this.voices.english ? this.voices.english.name : 'none');
-        console.log('  Tagalog/Filipino:', this.voices.tagalog ? this.voices.tagalog.name : 'none');
-
-        // List all available Filipino/Tagalog voices for debugging
-        const filipinoVoices = voices.filter(v =>
-            v.lang.includes('fil') || v.lang.includes('tl') ||
-            v.name.toLowerCase().includes('filipino') ||
-            v.name.toLowerCase().includes('tagalog')
-        );
-        if (filipinoVoices.length > 0) {
-            console.log('  Available Filipino voices:', filipinoVoices.map(v => v.name + ' (' + v.lang + ')').join(', '));
-        }
+        console.log('Speech voices loaded: Using system default voices');
+        console.log('  Total voices available:', voices.length);
     }
 
     /**
@@ -156,14 +135,12 @@ class SpeechManager {
         return new Promise((resolve, reject) => {
             const utterance = new SpeechSynthesisUtterance(text);
 
-            // Set voice and parameters
-            if (voice) {
-                utterance.voice = voice;
-            }
+            // Use system default voice - don't set voice property
+            // Just set the language to let the system choose the appropriate default voice
+            utterance.lang = options.lang || lang;
             utterance.rate = options.rate || this.rate;
             utterance.pitch = options.pitch || this.pitch;
             utterance.volume = options.volume || this.volume;
-            utterance.lang = options.lang || lang;
 
             // Event handlers
             utterance.onstart = () => {
